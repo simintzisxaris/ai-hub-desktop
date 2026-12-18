@@ -1,8 +1,8 @@
 <div align="center">
 
-# AI Hub by XS
+# AI Hub Desktop by XS
 
-<img src="icon.svg" alt="AI Hub Icon" width="96" />
+<img src="assets/icon.svg" alt="AI Hub Icon" width="96" />
 
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
