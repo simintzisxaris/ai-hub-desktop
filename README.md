@@ -1,4 +1,9 @@
+<div align="center">
+
 # AI Hub by XS
+
+<img src="icon.svg" alt="AI Hub Icon" width="96" />
+
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
@@ -11,6 +16,8 @@ A lightweight, privacy-focused desktop hub for multiple AI chat assistants. Run
 ChatGPT, DeepSeek, Claude, Gemini, Google AI Studio, Kimi, Qwen and Z.ai side by
 side in a single Electron window — no browser tabs, no telemetry, no account
 aggregation.
+
+</div>
 
 ---
 
