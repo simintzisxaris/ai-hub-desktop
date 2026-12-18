@@ -154,6 +154,19 @@ Download the latest build from the
 | **Windows** | `ai-hub-by-xs Setup *.exe` (NSIS installer) |
 | **macOS (Apple Silicon / Intel)** | `ai-hub-by-xs-*-arm64.dmg` / `ai-hub-by-xs-*-x64.dmg` |
 
+### Verifiable Builds (Artifact Attestation)
+
+All official release binaries are cryptographically signed using GitHub's
+Artifact Attestation (powered by Sigstore). This allows you to verify
+independently that a downloaded asset was built directly from this exact
+source code repository by GitHub Actions and has not been tampered with.
+
+If you have the [GitHub CLI](https://cli.github.com/) installed, you can verify
+any downloaded release file:
+
+```bash
+gh attestation verify <filename> --repo simintzisxaris/ai-hub-desktop
+```
 ### Linux notes
 
 - **AppImage:** make it executable and run it directly:
