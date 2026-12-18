@@ -1,0 +1,138 @@
+{
+  "name": "ai-hub-by-xs",
+  "productName": "AI Hub by XS",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop hub for multiple AI chat assistants",
+  "homepage": "https://github.com/simintzisxaris/ai-hub-desktop",
+  "bugs": {
+    "url": "https://github.com/simintzisxaris/ai-hub-desktop/issues"
+  },
+  "author": {
+    "name": "Xaris Simintzis",
+    "email": "194180809+simintzisxaris@users.noreply.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simintzisxaris/ai-hub-desktop.git"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "keywords": [
+    "electron",
+    "ai",
+    "chat",
+    "desktop",
+    "chatgpt",
+    "deepseek",
+    "claude",
+    "gemini",
+    "ai-studio",
+    "kimi",
+    "qwen",
+    "z-ai"
+  ],
+  "main": "src/main.js",
+  "desktopName": "ai-hub-by-xs",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "lint": "node scripts/lint.js",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux",
+    "dist:deb": "rm -rf dist && electron-builder --linux deb --publish never && rm -rf dist/linux-unpacked dist/builder-debug.yml dist/builder-effective-config.yaml dist/latest-linux.yml",
+    "dist:win": "electron-builder --win",
+    "dist:msix": "electron-builder --win msix --config electron-builder.msix.cjs --publish never",
+    "dist:mac": "electron-builder --mac",
+    "release": "electron-builder --publish always",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.12"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  },
+  "build": {
+    "appId": "io.github.simintzisxaris.ai-hub-desktop",
+    "productName": "ai-hub-by-xs",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "resetAdHocDarwinSignature": true
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "LICENSE"
+    ],
+    "publish": {
+      "provider": "github",
+      "releaseType": "draft"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm",
+        "pacman",
+        "tar.gz"
+      ],
+      "executableName": "ai-hub-by-xs",
+      "icon": "assets/icon.png",
+      "category": "Utility",
+      "maintainer": "Xaris Simintzis <194180809+simintzisxaris@users.noreply.github.com>",
+      "desktop": {
+        "entry": {
+          "Name": "AI Hub by XS",
+          "Comment": "Desktop hub for multiple AI chat assistants"
+        }
+      }
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "shortcutName": "AI Hub by XS",
+      "uninstallDisplayName": "AI Hub by XS"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity",
+      "minimumSystemVersion": "11.0",
+      "extendInfo": {
+        "CFBundleDisplayName": "AI Hub by XS"
+      }
+    }
+  }
+}

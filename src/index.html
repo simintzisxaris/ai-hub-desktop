@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Hub by XS</title>
+
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none';">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div id="menuBar" class="menu-bar hidden" role="menubar" aria-label="Application menu"></div>
+
+<div id="topBar"></div>
+
+<div id="container"></div>
+
+<div id="welcomeModal" class="welcome-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="welcome-card">
+    <h2 id="welcomeTitle" class="welcome-title">Welcome to AI Hub by XS</h2>
+    <p class="welcome-lead">
+      AI Hub by XS is an independent desktop workspace that opens the official web clients of third-party AI services side by side (up to 4 panels).
+    </p>
+    <ul class="welcome-list">
+      <li><strong>No telemetry or proxy:</strong> Your prompts and logins go directly between your computer and the selected AI provider.</li>
+      <li><strong>Isolated sessions:</strong> Each provider uses its own local storage partition (Gemini &amp; Google AI Studio share Google sign-in).</li>
+      <li><strong>Privacy defaults:</strong> Camera, microphone (voice input), geolocation, notifications, clipboard reads, and insecure HTTP/WS requests are blocked.</li>
+      <li><strong>Shortcuts:</strong> <code>Ctrl/Cmd+T</code> add panel, <code>Ctrl/Cmd+W</code> close, <code>Ctrl/Cmd+1..4</code> switch, <code>F1</code> Help, <code>Alt</code> toggle menu bar.</li>
+    </ul>
+    <div class="welcome-actions">
+      <button type="button" id="welcomePrivacyBtn" class="welcome-btn-secondary">Privacy Policy</button>
+      <button type="button" id="welcomeReportBtn" class="welcome-btn-secondary">Report AI Content</button>
+      <button type="button" id="welcomeAcceptBtn" class="welcome-btn-primary">Get Started</button>
+    </div>
+  </div>
+</div>
+
+<div id="securityToast" class="security-toast hidden" role="status" aria-live="polite"></div>
+
+<script src="renderer.js"></script>
+</body>
+</html>
