@@ -210,7 +210,6 @@ gh attestation verify <filename> --repo simintzisxaris/ai-hub-desktop
 - The installer is not code-signed yet, so SmartScreen may show a warning on
   first launch. Click **More info → Run anyway**.
 - Code signing is planned for a future release.
-*Windows builds are digitally signed by the [SignPath Foundation](https://signpath.org/).*
 
 ### macOS notes
 
