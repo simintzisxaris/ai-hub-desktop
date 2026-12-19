@@ -39,13 +39,21 @@ jobs:
           npm test
           npm audit --omit=dev
       - run: npx electron-builder --publish never
-      
-      - name: Build Windows MSIX package
+
+      - name: Build Windows Store package (AppX)
         if: matrix.os == 'windows-latest'
         run: npm run dist:msix
         env:
           MSIX_IDENTITY_NAME: "43953XSApps.AIHubbyXS"
           MSIX_PUBLISHER: "CN=2B5B2C0D-99BF-4807-B6DA-76209CA5EE1C"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.os == 'windows-latest'
+        with:
+          name: store-windows-appx
+          path: dist/*.appx
+          if-no-files-found: error
+          retention-days: 14
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -57,8 +65,6 @@ jobs:
             dist/*.pacman
             dist/*.tar.gz
             dist/*.exe
-            dist/*.msix
-            dist/*.msixupload
             dist/*.dmg
             dist/*.zip
             dist/*.blockmap
@@ -78,6 +84,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          pattern: dist-*
           path: release-assets
           merge-multiple: true
       - name: Generate artifact attestation

@@ -45,7 +45,7 @@
     "dist:linux": "electron-builder --linux",
     "dist:deb": "rm -rf dist && electron-builder --linux deb --publish never && rm -rf dist/linux-unpacked dist/builder-debug.yml dist/builder-effective-config.yaml dist/latest-linux.yml",
     "dist:win": "electron-builder --win",
-    "dist:msix": "electron-builder --win msix --config electron-builder.msix.cjs --publish never",
+    "dist:msix": "electron-builder --win appx --config electron-builder.msix.cjs --publish never",
     "dist:mac": "electron-builder --mac",
     "release": "electron-builder --publish always",
     "postinstall": "electron-builder install-app-deps"

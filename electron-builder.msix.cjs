@@ -2,21 +2,22 @@ const pkg = require('./package.json');
 
 module.exports = {
   ...pkg.build,
+  artifactName: '${name}-${version}-${arch}.${ext}',
   win: {
     target: [
       {
-        target: 'msix',
+        target: 'appx',
         arch: ['x64', 'arm64']
       }
     ],
     icon: 'assets/icon.ico'
   },
-  msix: {
-    identityName: process.env.MSIX_IDENTITY_NAME || 'XarisSimintzis.AIHubbyXS',
-    publisher: process.env.MSIX_PUBLISHER || 'CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID',
-    publisherDisplayName: 'Xaris Simintzis',
+  appx: {
+    identityName: process.env.MSIX_IDENTITY_NAME || '43953XSApps.AIHubbyXS',
+    publisher: process.env.MSIX_PUBLISHER || 'CN=2B5B2C0D-99BF-4807-B6DA-76209CA5EE1C',
+    publisherDisplayName: 'XSApps',
     applicationId: 'AIHubByXS',
     displayName: 'AI Hub by XS',
-    createMsixupload: true
+    languages: ['en-US']
   }
 };
