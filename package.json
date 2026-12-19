@@ -92,7 +92,7 @@
         "tar.gz"
       ],
       "executableName": "ai-hub-by-xs",
-      "icon": "assets/icon.png",
+      "icon": "build/icons",
       "category": "Utility",
       "maintainer": "Xaris Simintzis <194180809+simintzisxaris@users.noreply.github.com>",
       "desktop": {
