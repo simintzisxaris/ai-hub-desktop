@@ -1,7 +1,7 @@
 {
   "name": "ai-hub-by-xs",
   "productName": "AI Hub by XS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Desktop hub for multiple AI chat assistants",
   "homepage": "https://github.com/simintzisxaris/ai-hub-desktop",
@@ -107,6 +107,7 @@
       "icon": "assets/icon.ico"
     },
     "nsis": {
+      "artifactName": "${name}-Setup-${version}.${ext}",
       "shortcutName": "AI Hub by XS",
       "uninstallDisplayName": "AI Hub by XS"
     },
@@ -131,7 +132,8 @@
       "category": "public.app-category.productivity",
       "minimumSystemVersion": "11.0",
       "extendInfo": {
-        "CFBundleDisplayName": "AI Hub by XS"
+        "CFBundleDisplayName": "AI Hub by XS",
+        "NSMicrophoneUsageDescription": "AI Hub by XS uses your microphone only when you explicitly allow voice input for an AI provider."
       }
     }
   }

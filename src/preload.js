@@ -20,6 +20,7 @@ document.addEventListener('keydown', notifyUserGesture, true);
 const IN_APP_AUTH_ORIGINS = new Set([
   'https://accounts.google.com',
   'https://accounts.youtube.com',
+  'https://myaccount.google.com',
   'https://auth.openai.com',
   'https://appleid.apple.com',
   'https://login.microsoftonline.com',
@@ -31,6 +32,10 @@ function shouldRouteToInAppPopup(href) {
     const u = new URL(href);
     if (u.protocol !== 'https:' || u.username || u.password) return false;
     if (IN_APP_AUTH_ORIGINS.has(u.origin)) return true;
+    if (u.origin === 'https://chatgpt.com') {
+      const openerOrigin = window.location.origin;
+      return openerOrigin === 'https://chatgpt.com' || openerOrigin === 'https://auth.openai.com';
+    }
     if (
       u.origin === 'https://github.com' &&
       (u.pathname.startsWith('/login') || u.pathname.startsWith('/sessions'))
@@ -75,7 +80,8 @@ const handleLinkActivation = (e) => {
   const target = (link.getAttribute('target') || '').toLowerCase();
   const href = resolveAnchorHref(link);
   const isMiddleClick = e.type === 'auxclick';
-  const shouldOpenExternal = isMiddleClick || target === '_blank';
+  const isModClick = e.type === 'click' && (e.ctrlKey || e.metaKey);
+  const shouldOpenExternal = isMiddleClick || isModClick || target === '_blank';
 
   if (!shouldOpenExternal || !href) return;
 
@@ -87,8 +93,7 @@ const handleLinkActivation = (e) => {
   }
 
   if (parsed.protocol === 'https:') {
-    // Allow left-click OAuth <a target="_blank"> links to pass through to setWindowOpenHandler
-    if (!isMiddleClick && shouldRouteToInAppPopup(parsed.href)) {
+    if (!isMiddleClick && !isModClick && shouldRouteToInAppPopup(parsed.href)) {
       return;
     }
     e.preventDefault();

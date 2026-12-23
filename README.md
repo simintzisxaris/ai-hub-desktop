@@ -4,10 +4,10 @@
 
 <img src="assets/icon.svg" alt="AI Hub Icon" width="96" />
 
-
 [![License](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Available-0078D4?logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9ns023qs6p36)
 [![Release](https://img.shields.io/github/v/release/simintzisxaris/ai-hub-desktop)](https://github.com/simintzisxaris/ai-hub-desktop/releases/latest)
 [![Security Policy](https://img.shields.io/badge/Security-Policy-blue.svg)](SECURITY.md)
 [![Privacy](https://img.shields.io/badge/Privacy-No%20Telemetry-green.svg)](PRIVACY.md)
@@ -32,7 +32,8 @@ AI Hub is the opposite: it is a thin Electron shell that loads the **official
 web clients** of each provider inside isolated `<webview>` panels. Your
 passwords are sent directly to each provider's official sign-in page — AI Hub
 never collects, reads, or proxies them — every provider keeps its own session,
-and prompts go directly from your computer to the provider.
+and prompts go directly from your computer (or your own configured proxy) to
+the provider.
 
 ---
 
@@ -40,101 +41,116 @@ and prompts go directly from your computer to the provider.
 
 - **Eight AI providers in one window** — ChatGPT, DeepSeek, Claude, Gemini,
   Google AI Studio, Kimi, Qwen, Z.ai.
-- **Multi-panel layout** — up to 4 simultaneous panels, with per-panel dropdown
-  to switch provider and `+` / `−` buttons to add or remove panels.
-- **Session isolation** — each provider runs in its own persistent partition
-  (`persist:<provider>`, with `persist:google` shared between Gemini and Google
-  AI Studio for Google SSO), so cookies and logins stay isolated across
-  providers.
+- **Home page & agent launcher** — opens on a clean Home screen on first
+  launch with equal-sized quick-launch buttons for all 8 AI providers (showing
+  an `Open` badge on active agents), privacy highlights, quick language
+  switcher, and an expandable in-app **User Guide**.
+- **Multi-panel layout** — up to 4 simultaneous panels, with an active-panel
+  header highlight, per-panel dropdown to switch provider, `+` / `−` buttons to
+  add or remove panels, clickable per-panel **zoom badge** (e.g. `110%`), and
+  per-panel **audio Mute/Unmute** toggle.
+- **Find in Page (`Ctrl/Cmd+F`)** — search directly inside the active AI panel
+  with match counts and next/previous navigation.
+- **Multilingual UI (5 languages)** — instant switching between **English**,
+  **Greek (Ελληνικά)**, **French (Français)**, **German (Deutsch)**, and
+  **Spanish (Español)** across menus, Home page, Settings, and dialogs.
+- **Settings (`Ctrl/Cmd+,`)** — configure language, **Minimize to System Tray**
+  on close, **Network Proxy** (`System`, `Direct`, `HTTP`, `SOCKS5` applied
+  immediately across all sessions including `electron-updater`), **Chromium
+  Spellchecker toggle** (clears active spellchecker languages to prevent
+  `.bdic` CDN downloads), and reset saved **Microphone permissions** per
+  provider without signing out.
+- **Session isolation & one-click clear** — each provider runs in its own
+  persistent partition (`persist:<provider>`, with `persist:google` shared
+  between Gemini and Google AI Studio for Google SSO), so cookies and logins
+  stay isolated across providers. Use **Delete** on the menu bar anytime to
+  clear local cookies, caches, site data, and microphone choices for the active
+  agent or all agents (without touching your cloud chat history).
 - **Per-domain User-Agent strategy** — sends the native Electron runtime token
   in the `User-Agent` only to `accounts.google.com` / `accounts.youtube.com` for
   Google sign-in compatibility, and a standard OS-matched Chrome `User-Agent`
   to all other origins.
+- **Opt-in voice input** — microphone access (`audio`-only) requires explicit
+  per-provider confirmation (*Always Allow*, *Allow for This Session*, *Always
+  Deny*, or *Not Now*); camera, geolocation, notifications, and `clipboard-read`
+  remain denied by default.
+- **Right-click context menu** — localized context menu inside panels and
+  popups with spellcheck suggestions, *Back / Forward* (in panels), *Open Link
+  in Browser*, *Copy Link Address*, *Undo / Redo / Cut / Copy / Paste / Select
+  All*, and *Reload* (edit-only menu on editable inputs inside Settings;
+  disabled on the rest of the host shell).
 - **Keyboard shortcuts** — `Ctrl+T` add agent, `Ctrl+W` close agent (or close
-  window on the last panel), `Ctrl+Q` quit, `Ctrl+1..4` focus panel, `Ctrl+R`
-  reload, `Ctrl+=` / `Ctrl++` / `Ctrl+-` / `Ctrl+0` zoom (supports Latin and
-  non-Latin layouts such as Greek), `Esc` close dropdown, `F1` Help Contents,
-  `Alt` toggle menu bar.
+  window on the last panel), `Ctrl/Cmd+Q` quit, `Ctrl+,` Settings, `Ctrl+F` find
+  in active panel, `Ctrl+1..4` focus panel, `Ctrl+R` reload, `Ctrl+=` /
+  `Ctrl++` / `Ctrl+-` / `Ctrl+0` zoom (supports Latin and non-Latin layouts
+  such as Greek, AZERTY, and Dvorak), `Esc` close modal/search/dropdown/Home,
+  `F1` Help Contents, `Alt` tap toggle menu bar.
 - **Application menu (`File`, `Edit`, `View`, `Help`)** — visible by default
-  on Linux and Windows with a **`Hide this bar`** button on the right and a
-  persistent *View → Hide/Show Menu Bar Permanently* option (press `Alt`
-  anytime to reveal it when hidden). `File` and `View` actions target the
-  active AI panel, and `Help` includes Contents (`F1`), Keyboard Shortcuts,
-  Check for Updates, Website, Privacy Policy, Report a Bug, Report AI Content
-  Issue, Report a Security Issue, and About.
-- **First-run transparency notice** — displays a one-time welcome summary of
-  provider independence, isolated sessions, and privacy-by-default blocks.
-- **Layout persistence** — the set of open agents, their zoom levels, and
-  menu-bar visibility preference are remembered across launches.
+  on Linux and Windows with right-aligned **`Home`**, **`Refresh`**,
+  **`Delete`**, **`Settings`**, and **`Hide this bar`** action buttons (press
+  `Alt` anytime to reveal it when hidden). `File`, `Edit`, and `View` actions
+  target the active AI panel, and `Help` includes Contents (`F1`), Keyboard
+  Shortcuts, Check for Updates, Website, Privacy Policy, Report a Bug, Report AI
+  Content Issue, Report a Security Issue, and About.
+- **Layout & window persistence** — open agents, zoom levels, mute states,
+  menu-bar visibility, and window size/position (clamped to the active display)
+  are remembered across launches.
 - **Dark mode** — the app chrome follows the system theme
   (`prefers-color-scheme`).
-- **Error & crash overlay** — failed loads and crashed panels show a Retry
-  button instead of a blank panel.
+- **Error & crash recovery** — automatically retries once on transient
+  `ERR_NETWORK_CHANGED` errors and displays a Retry overlay for failed loads
+  and crashed panels.
 - **Auto-update** — `electron-updater` checks published GitHub Releases on
   launch (and via *Help → Check for Updates...*) on direct packaged Linux
   AppImage / Windows NSIS builds, prompting before downloading or installing
-  (disabled automatically in Store builds).
+  (Store installs receive updates automatically via the Microsoft Store).
 - **HTTPS-only external link & download handling** — new-tab
-  (`target="_blank"`) and middle-click `https://` links are handed off to your
-  system browser via `shell.openExternal()` (while in-app OAuth links open in
-  hardened popups). Insecure `http://`, `ws://`, and `ftp://` requests
-  (including loopback `127.0.0.1` / `[::1]`) are blocked with an in-app security
-  notice.
+  (`target="_blank"`), `Ctrl/Cmd+click`, and middle-click `https://` links are
+  handed off to your system browser via `shell.openExternal()` (while in-app
+  OAuth links open in hardened popups). Insecure `http://`, `ws://`, and
+  `ftp://` requests (including loopback `127.0.0.1` / `[::1]`) are blocked with
+  an in-app security notice.
 - **Zero telemetry** — no analytics, no crash report uploads (local dumps
   only), and no advertising SDK. See [PRIVACY.md](PRIVACY.md).
 - **Local-only credentials** — logins happen inside the embedded webviews;
-  nothing is stored outside Electron's own OS-encrypted session store.
-- **Cross-platform** — builds for Linux (`AppImage`, `.deb`, `.rpm`, `.pacman`,
-  `.tar.gz`), Windows (NSIS installer & MSIX store target) and macOS (Intel
-  `x64` & Apple Silicon `arm64` `.dmg` / `.zip`).
+  cookies are encrypted at rest via Electron's OS-backed cookie encryption.
+- **Cross-platform** — available on Microsoft Store (Windows `x64` & `arm64`),
+  Linux (`AppImage`, `.deb`, `.rpm`, `.pacman`, `.tar.gz`), Windows NSIS
+  installer, and macOS (Intel `x64` & Apple Silicon `arm64` `.dmg` / `.zip`).
 
 ---
 
 ## Screenshots
 
-### Single panel & provider switcher
-![AI Hub — single panel (ChatGPT)](screenshots/01-single-panel-chatgpt.png)
-*Single-panel view running ChatGPT.*
+### Home launcher & quick actions
+![AI Hub — Home page](screenshots/01-home-page.png)
+*Home launcher with all eight AI providers, five-language switcher, privacy overview, and quick actions.*
 
-![AI Hub — provider dropdown menu](screenshots/02-dropdown-chatgpt.png)
-*Per-panel dropdown menu for switching between all eight AI providers.*
+### Single & multi-panel split views (all 8 providers)
+![AI Hub — single panel (ChatGPT)](screenshots/02-single-panel-chatgpt.png)
+*Single-panel view running ChatGPT with menu bar, zoom badge, and audio mute controls.*
 
-### Multi-panel split view (all 8 providers)
-![AI Hub — four panels: ChatGPT, DeepSeek, Claude, Gemini](screenshots/07-four-panels-chatgpt-deepseek-claude-gemini.png)
-*Four panels side by side: ChatGPT, DeepSeek, Claude, and Gemini.*
+![AI Hub — four panels: Gemini, Claude, ChatGPT, Google AI Studio](screenshots/06-four-panels-gemini-claude-chatgpt-aistudio.png)
+*Four panels side by side: Gemini, Claude, ChatGPT, and Google AI Studio (with active-panel highlight).*
 
-![AI Hub — four panels: Google AI Studio, Kimi, Qwen, Z.ai](screenshots/09-four-panels-aistudio-kimi-qwen-zai.png)
-*Four panels side by side: Google AI Studio, Kimi, Qwen, and Z.ai.*
+### Settings & privacy controls
+![AI Hub — Settings modal](screenshots/07-settings-modal.png)
+*Settings modal: language selection, System Tray, Chromium spellchecker toggle, network proxy, and per-provider microphone permissions.*
 
 <details>
-<summary>More screenshots (2–4 panels & menus)</summary>
+<summary>More screenshots (2–3 panels &amp; Clear Data dialog)</summary>
 
-![Two panels: ChatGPT and DeepSeek](screenshots/03-two-panels-chatgpt-deepseek.png)
-*Two-panel split layout: ChatGPT and DeepSeek side by side.*
+![Two panels: Kimi and Z.ai](screenshots/03-two-panels-kimi-zai.png)
+*Two-panel split layout: Kimi and Z.ai side by side.*
 
-![Three panels: ChatGPT, DeepSeek, and Claude](screenshots/04-three-panels-chatgpt-deepseek-claude.png)
-*Three-panel split layout: ChatGPT, DeepSeek, and Claude side by side.*
+![Two panels compact: Gemini and Qwen](screenshots/04-two-panels-gemini-qwen.png)
+*Two-panel compact layout: Gemini and Qwen side by side.*
 
-![Two panels with dropdown open on DeepSeek](screenshots/05-two-panels-dropdown-deepseek.png)
-*Two-panel view with the provider menu open on the second panel (DeepSeek).*
+![Three panels: DeepSeek, Claude, and Qwen](screenshots/05-three-panels-deepseek-claude-qwen.png)
+*Three-panel split layout: DeepSeek, Claude, and Qwen side by side.*
 
-![Three panels with dropdown open on Claude](screenshots/06-three-panels-dropdown-claude.png)
-*Three-panel view with the provider menu open on the third panel (Claude).*
-
-![Four panels with dropdown open on Gemini](screenshots/08-four-panels-dropdown-gemini.png)
-*Four-panel view with the provider menu open on the fourth panel (Gemini).*
-
-![Four panels with dropdown open on Google AI Studio](screenshots/10-four-panels-dropdown-aistudio.png)
-*Four-panel view with the provider menu open on the first panel (Google AI Studio).*
-
-![Four panels with dropdown open on Kimi](screenshots/11-four-panels-dropdown-kimi.png)
-*Four-panel view with the provider menu open on the second panel (Kimi).*
-
-![Four panels with dropdown open on Qwen](screenshots/12-four-panels-dropdown-qwen.png)
-*Four-panel view with the provider menu open on the third panel (Qwen).*
-
-![Four panels with dropdown open on Z.ai](screenshots/13-four-panels-dropdown-zai.png)
-*Four-panel view with the provider menu open on the fourth panel (Z.ai).*
+![Clear Cookies & Site Data dialog](screenshots/08-clear-session-data-dialog.png)
+*In-app session clearing dialog for the active agent or all agents (preserving cloud chat history).*
 
 </details>
 
@@ -142,22 +158,27 @@ and prompts go directly from your computer to the provider.
 
 ## Installation
 
-Download the latest build from the
-[Releases](https://github.com/simintzisxaris/ai-hub-desktop/releases/latest) page.
+On **Windows**, the recommended way is via the
+**[Microsoft Store](https://apps.microsoft.com/detail/9ns023qs6p36)** (signed by
+Microsoft, automatic updates, native `x64` & `arm64`).  
+For **Linux**, **macOS**, or standalone Windows builds, download from the
+[GitHub Releases](https://github.com/simintzisxaris/ai-hub-desktop/releases/latest)
+page.
 
 | Platform | Artifact |
 | :--- | :--- |
+| **Windows (Microsoft Store — Recommended)** | [Install from Microsoft Store](https://apps.microsoft.com/detail/9ns023qs6p36) (`x64` & `arm64`) |
+| **Windows (Direct Installer)** | `ai-hub-by-xs-Setup-*.exe` (NSIS installer) |
 | **Linux (Universal)** | `ai-hub-by-xs-*.AppImage` (portable) or `ai-hub-by-xs-*.tar.gz` |
 | **Linux (Debian / Ubuntu / MX / Mint)** | `ai-hub-by-xs_*.deb` |
 | **Linux (Fedora / RHEL / openSUSE)** | `ai-hub-by-xs-*.rpm` |
 | **Linux (Arch / Manjaro)** | `ai-hub-by-xs-*.pacman` *(experimental)* |
-| **Windows** | `ai-hub-by-xs Setup *.exe` (NSIS installer) |
-| **macOS (Apple Silicon / Intel)** | `ai-hub-by-xs-*-arm64.dmg` / `ai-hub-by-xs-*-x64.dmg` |
+| **macOS (Apple Silicon / Intel)** | `ai-hub-by-xs-*-arm64.dmg` / `ai-hub-by-xs-*.dmg` |
 
 ### Verifiable Builds (Artifact Attestation)
 
-All official release binaries are cryptographically signed using GitHub's
-Artifact Attestation (powered by Sigstore). This allows you to verify
+All official GitHub Release binaries are cryptographically attested using
+GitHub's Artifact Attestation (powered by Sigstore). This allows you to verify
 independently that a downloaded asset was built directly from this exact
 source code repository by GitHub Actions and has not been tampered with.
 
@@ -207,9 +228,11 @@ gh attestation verify <filename> --repo simintzisxaris/ai-hub-desktop
 
 ### Windows notes
 
-- The installer is not code-signed yet, so SmartScreen may show a warning on
-  first launch. Click **More info → Run anyway**.
-- Code signing is planned for a future release.
+- **Microsoft Store version:** signed by Microsoft and updates automatically
+  without any SmartScreen warning.
+- **Direct GitHub NSIS installer (`.exe`):** is not code-signed yet, so
+  SmartScreen may show a warning on first launch. Click **More info → Run
+  anyway**.
 
 ### macOS notes
 
@@ -235,9 +258,12 @@ gh attestation verify <filename> --repo simintzisxaris/ai-hub-desktop
   subframe navigations/redirects, and non-HTTPS downloads are blocked for
   security reasons; an in-app banner notifies you whenever an insecure request
   is blocked.
-- **Privacy-by-default permissions:** microphone (voice input), camera,
-  desktop notifications, geolocation, and `clipboard-read` are denied by
-  default.
+- **Proxy authentication:** authenticated proxies (username/password) are not
+  supported.
+- **Privacy-by-default permissions:** camera, desktop notifications,
+  geolocation, and `clipboard-read` are denied by default; microphone access
+  (for voice input) is strictly opt-in per provider via a 4-option
+  confirmation prompt.
 - **Embedded AI providers:** AI Hub depends directly on the availability and
   authentication policies of the eight third-party web clients it loads.
 
@@ -254,29 +280,47 @@ Highlights:
   `contextIsolation: true`, `sandbox: true`, `webSecurity: true`, and
   `navigateOnDragDrop: false` on the main window. DevTools are disabled in
   packaged builds unless `AI_HUB_DEVTOOLS=1` is set. Electron fuses disable
-  `runAsNode`, `NODE_OPTIONS`, and `--inspect`, enforce `onlyLoadAppFromAsar`
-  + ASAR integrity validation, and enable `enableCookieEncryption`.
+  `runAsNode`, `NODE_OPTIONS`, and `--inspect`, enforce `onlyLoadAppFromAsar`,
+  enable ASAR integrity validation (enforced by Electron on macOS and Windows;
+  not Linux), and enable `enableCookieEncryption` (encrypting Chromium session
+  cookies at rest; `localStorage`, `IndexedDB`, and JSON preference files are
+  not encrypted by this fuse).
 - **Webview, subframe & network allowlists (HTTPS-only)** — only the eight
   provider origins can be attached; custom preloads, unexpected partitions,
   plaintext `http://`, and userinfo URLs are rejected; `will-navigate`,
   `will-frame-navigate`, and `will-redirect` enforce HTTPS-only main-frame and
-  subframe rules (allowing benign opaque `about:`, `blob:`, `data:` iframes);
-  `ses.webRequest.onBeforeRequest` blocks `http://`, `ws://`, and `ftp://`
-  (including `127.0.0.1` / `[::1]`) at the network layer; `will-download`
-  blocks non-HTTPS downloads.
+  subframe rules (plus a path-scoped `https://www.google.com/sorry/` exception
+  for Google anti-bot CAPTCHA checks on Gemini / Google AI Studio and benign
+  opaque `about:`, `blob:`, `data:` iframes); plaintext `ws://` connections are
+  blocked by Chromium's mixed-content protection and navigation guards, with
+  `ses.webRequest.onBeforeRequest` cancelling `http://`, `ws://`, and `ftp://`
+  (including `127.0.0.1` / `[::1]`) as defense-in-depth; `will-download` blocks
+  non-HTTPS downloads.
+- **Proxy validation & WebRTC leak prevention** — proxy settings (`system`,
+  `direct`, `http`, `socks5`) are strictly validated with `net.isIPv4` /
+  `net.isIPv6` and DNS label rules, applied eagerly to all managed sessions
+  (including `electron-updater`) before window creation, and rolled back
+  atomically on failure. Webviews and OAuth popups dynamically switch WebRTC to
+  `disable_non_proxied_udp` when an `http` or `socks5` proxy is configured (and
+  use `default_public_interface_only` otherwise).
 - **Popup allowlist & throttling** — only OAuth popups (`accounts.google.com`,
-  `accounts.youtube.com`, `auth.openai.com`, `chatgpt.com` from ChatGPT/OpenAI
-  openers, `appleid.apple.com`, `login.microsoftonline.com`, `login.live.com`,
-  and `github.com` `/login` / `/sessions` initial URLs) are allowed with
-  hardened child options and burst throttling; external `https://` `window.open`
-  calls require a recent trusted user gesture and open in the system browser
-  (rate-limited), while `http://` / `ws://` requests are blocked with a user
-  notification.
-- **Permission handlers & WebRTC** — only `clipboard-sanitized-write` for the
-  allowlisted provider origins is granted symmetrically across request and
-  check handlers; `clipboard-read`, camera, microphone, notifications,
-  geolocation and others are denied. Webviews use `default_public_interface_only`
-  for WebRTC IP handling.
+  `accounts.youtube.com`, `myaccount.google.com`, `auth.openai.com`,
+  `chatgpt.com` from ChatGPT/OpenAI openers, `appleid.apple.com`,
+  `login.microsoftonline.com`, `login.live.com`, and `github.com` `/login` /
+  `/sessions` initial URLs) are allowed with hardened child options and burst
+  throttling; external `https://` `window.open` calls are denied from
+  non-webview windows, require a recent trusted user gesture from webviews, and
+  open in the system browser (rate-limited), while `http://` / `ws://` requests
+  are blocked with a user notification.
+- **Permission handlers** — `clipboard-sanitized-write` is allowed for
+  allowlisted provider origins (main frame or same-origin subframe); audio-only
+  microphone capture (`getUserMedia`) always requires explicit confirmation via
+  a 4-option prompt (*Always Allow*, *Allow for This Session*, *Always Deny*,
+  *Not Now*); `enumerateDevices()` checks carrying `details.securityOrigin`
+  require an explicit grant so audio device labels/IDs remain hidden
+  pre-consent; camera, `display-capture`, `clipboard-read`, notifications,
+  geolocation and all other permissions are denied. See [SECURITY.md](SECURITY.md)
+  for Electron's boolean `setPermissionCheckHandler` note.
 - **No remote module** — `@electron/remote` is not used and not installed.
 - **CSP** — the renderer runs under `default-src 'self'; script-src 'self';
   style-src 'self' 'unsafe-inline'` (inline styles required by Electron's
@@ -303,15 +347,19 @@ AI Hub does not collect telemetry, analytics, or crash report uploads. See
   flows, automatic update checks on launch (direct packaged AppImage/NSIS
   builds; downloads and installs are user-prompted; `x-user-staging-id` is
   anonymized to `'anonymous'`), and Chromium's spellchecker `.bdic` dictionary
-  download on first language use (Linux/Windows via `redirector.gvt1.com`).
-- **How to delete your data** —
+  download on Linux/Windows via `redirector.gvt1.com` (enabled by default; can
+  be disabled in *Settings* for zero spellchecker dictionary CDN requests).
+- **How to delete your data** — click **Delete** in the menu bar to clear local
+  cookies, site data, caches, and microphone choices per agent or across all
+  agents (cloud chat history is untouched), reset microphone choices alone in
+  *Settings*, or wipe all local app data via:
   `rm -rf "$HOME/.config/ai-hub-by-xs" "$HOME/.cache/ai-hub-by-xs-updater"` (Linux) /
   `rm -rf "$HOME/Library/Application Support/ai-hub-by-xs" "$HOME/Library/Caches/ai-hub-by-xs-updater"` (macOS) /
   `Remove-Item -Recurse -Force -ErrorAction SilentlyContinue "$env:APPDATA\ai-hub-by-xs","$env:LOCALAPPDATA\ai-hub-by-xs-updater"` (Windows PowerShell).
 
 ### Supported domains
 
-The app loads only the following origins inside panels:
+The app loads only the following provider origins inside panels:
 
 - `chatgpt.com`
 - `chat.deepseek.com`
@@ -322,11 +370,19 @@ The app loads only the following origins inside panels:
 - `chat.qwen.ai`
 - `chat.z.ai`
 
-`https://` links opening in a new tab (`target="_blank"`) or via middle-click
-to a different origin are opened in the system browser (in-app OAuth links open
-in hardened popups). Plain `http://` / `ws://` / `ftp://` requests and
-same-tab navigations outside the allowlist are blocked (with an in-app security
-notice for insecure requests).
+In addition, sign-in / OAuth flows are permitted for `accounts.google.com`,
+`accounts.youtube.com`, `myaccount.google.com`, `auth.openai.com`,
+`appleid.apple.com`, `login.microsoftonline.com`, `login.live.com`, and
+popup-scoped `github.com/login` & `/sessions` paths, plus the path-scoped
+`https://www.google.com/sorry/` CAPTCHA path for Gemini / Google AI Studio
+verification.
+
+`https://` links opening in a new tab (`target="_blank"`), via `Ctrl/Cmd+click`,
+or via middle-click to a different origin are opened in the system browser
+(in-app OAuth links open in hardened popups). Plain `http://` / `ws://` /
+`ftp://` requests and same-tab navigations outside the allowlist are blocked
+(with a path-scoped exception for `https://www.google.com/sorry/` CAPTCHA
+challenges and an in-app security notice for insecure requests).
 
 ---
 
@@ -373,8 +429,8 @@ temporary `linux-unpacked` and YAML metadata from `dist/`):
 npm run dist:deb
 ```
 
-On Windows, build a Microsoft Store `.msixupload` package (after setting
-`MSIX_IDENTITY_NAME` and `MSIX_PUBLISHER` from Partner Center):
+On Windows, build Microsoft Store `.appx` packages (`x64` & `arm64`, after
+setting `MSIX_IDENTITY_NAME` and `MSIX_PUBLISHER` from Partner Center):
 
 ```bash
 npm run dist:msix
@@ -385,8 +441,8 @@ Artifacts are written to `dist/`:
 - `dist/ai-hub-by-xs-*.AppImage`, `dist/ai-hub-by-xs_*.deb`,
   `dist/ai-hub-by-xs-*.rpm`, `dist/ai-hub-by-xs-*.pacman`,
   `dist/ai-hub-by-xs-*.tar.gz` on Linux
-- `dist/ai-hub-by-xs Setup *.exe` (and `*.msixupload` via `dist:msix`) on Windows
-- `dist/ai-hub-by-xs-*-arm64.dmg`, `dist/ai-hub-by-xs-*-x64.dmg`,
+- `dist/ai-hub-by-xs-Setup-*.exe` (and `*.appx` via `dist:msix`) on Windows
+- `dist/ai-hub-by-xs-*-arm64.dmg`, `dist/ai-hub-by-xs-*.dmg`,
   `dist/ai-hub-by-xs-*-mac.zip` on macOS
 
 ### Project layout
@@ -394,25 +450,53 @@ Artifacts are written to `dist/`:
 ```
 ai-hub-desktop/
 ├── src/
-│   ├── main.js          # Electron main process — window, menu, sessions, security, updater
-│   ├── security.js      # Pure URL, origin, popup, subframe & download security helpers
-│   ├── preload-app.js   # Renderer preload — exposes menu, shortcut, notice & window IPC
-│   ├── preload.js       # Webview preload — external link interception, gesture & focus
-│   ├── renderer.js      # UI logic — menu bar, layout, panels, toolbar, shortcuts, notices
-│   ├── styles.css       # Application styles & dark mode variables
-│   └── index.html       # Application shell (CSP + menu bar + toolbar + welcome + toast)
+│   ├── main.js                     # Electron main process entry, window creation & wiring
+│   ├── main/
+│   │   ├── fs-utils.js             # Atomic JSON write helper (temp file + rename)
+│   │   ├── prefs.js                # Persistent app preferences (language, tray, spellcheck, proxy)
+│   │   ├── window-state.js         # Window size/position persistence & display bounds clamping
+│   │   ├── permissions.js          # Opt-in microphone decisions & per-partition data clearing
+│   │   ├── session.js              # Session init, UA strategy, proxy, spellcheck & request rules
+│   │   ├── updater.js              # Store-aware autoUpdater integration
+│   │   ├── dialogs-menu.js         # System Tray, macOS native menu & Help/Shortcuts/About dialogs
+│   │   ├── webcontents-security.js # Context menus, WebRTC policy, nav/popup guards & shortcuts
+│   │   └── ipc.js                  # Main/renderer IPC handlers with transactional prefs update
+│   ├── security.js                 # Pure URL, origin, sorry-path, popup, subframe & prefs validators
+│   ├── i18n.js                     # Dynamic locale loader (string-only filter) & translation helper
+│   ├── locales/                    # Translation bundles (en, el, fr, de, es)
+│   ├── preload-app.js              # Renderer preload — exposes prefs, i18n, tray, mic & window IPC
+│   ├── preload.js                  # Webview preload — external link interception, gesture & focus
+│   ├── renderer.js                 # Renderer entry — shortcuts, translations, IPC wiring & init
+│   ├── renderer/
+│   │   ├── state.js                # Shared UI state, models, zoom helpers & layout persistence
+│   │   ├── menubar.js              # In-window menu bar, Alt toggle & SVG icons
+│   │   ├── home.js                 # Home page launcher, language switcher & inline User Guide
+│   │   ├── settings.js             # Settings modal (focus trap, inert bg, proxy, mic reset)
+│   │   ├── find.js                 # Floating Find in Page bar (Ctrl/Cmd+F)
+│   │   └── panels.js               # Multi-panel management, zoom badge, audio mute & overlays
+│   ├── styles.css                  # Stylesheet entry (@import)
+│   ├── styles/
+│   │   ├── base.css                # CSS variables, dark mode & base layout
+│   │   ├── menubar.css             # Menu bar & dropdown styles
+│   │   ├── panels.css              # Top bar, zoom/mute controls & webview panel grid
+│   │   ├── home.css                # Home launcher & User Guide styles
+│   │   └── modals.css              # Find bar, Settings modal & security toast styles
+│   └── index.html                  # Application shell (CSP + menu bar + Home + modals)
 ├── scripts/
-│   └── lint.js          # Static security pattern & syntax checker
+│   └── lint.js                     # Static security, script/CSS/i18n ref & locale parity checker
 ├── test/
-│   └── security.test.js # Unit tests for security helpers (node --test)
+│   └── security.test.js            # Unit tests for security & i18n helpers (node --test)
 ├── assets/
-│   ├── icon.png         # Linux / macOS icon (1024×1024)
-│   ├── icon.ico         # Windows icon (256×256)
-│   └── icon.svg         # Source icon
-├── screenshots/         # Screenshots used in this README
+│   ├── icon.png                    # Linux / macOS icon (1024×1024)
+│   ├── icon.ico                    # Windows multi-size icon (16×16..256×256)
+│   └── icon.svg                    # Source icon
+├── build/
+│   ├── appx/                       # Microsoft Store AppX/MSIX tile icons
+│   └── icons/                      # Multi-size Linux desktop icons (16×16..512×512)
+├── screenshots/                    # Screenshots used in this README
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
-│   ├── workflows/       # CI build & draft tag release workflow
+│   ├── workflows/                  # SHA-pinned CI build, attestation, CodeQL & draft release
 │   └── dependabot.yml
 ├── electron-builder.msix.cjs
 ├── .gitignore
@@ -420,7 +504,7 @@ ai-hub-desktop/
 ├── PRIVACY.md
 ├── CHANGELOG.md
 ├── LICENSE
-├── package.json         # Electron + electron-builder configuration
+├── package.json                    # Electron + electron-builder configuration
 ├── package-lock.json
 └── README.md
 ```
@@ -429,52 +513,66 @@ ai-hub-desktop/
 
 ## How It Works
 
-1. **`src/main.js`** creates a single `BrowserWindow` with `webviewTag: true`,
-   `sandbox: true`, `contextIsolation: true`, `webSecurity: true`, and
-   `navigateOnDragDrop: false` (using the native global menu on macOS and the
-   custom in-window `#menuBar` on Linux/Windows). Using the validators in
-   `src/security.js`, it enforces `will-attach-webview`, `will-navigate`,
-   `will-frame-navigate`, `will-redirect`, `ses.webRequest.onBeforeRequest`,
-   `will-download`, `setWindowOpenHandler`, scoped clipboard permissions, WebRTC
-   IP handling, a per-domain User-Agent strategy, single-instance locking,
-   crash-loop protection, and Store-aware updates.
-2. **`src/renderer.js`** renders the `#menuBar` (`File`, `Edit`, `View`, `Help`
-   and the `Hide this bar` button with persistent visibility + `Alt` toggle),
-   the first-run welcome card, and the panel layout — one `<webview>` per panel
-   — isolated by per-provider `persist:<provider>` partitions (with
+1. **`src/main.js` & `src/main/*`** eagerly configure all managed sessions
+   (`defaultSession`, the 7 provider partitions, and `electron-updater`) before
+   creating a single `BrowserWindow` with `webviewTag: true`, `sandbox: true`,
+   `contextIsolation: true`, `webSecurity: true`, and `navigateOnDragDrop: false`
+   (using the native global menu on macOS and the custom in-window `#menuBar` on
+   Linux/Windows), restoring window geometry within active display bounds. Using
+   the validators in `src/security.js`, they enforce `will-attach-webview`,
+   `will-navigate`, `will-frame-navigate`, `will-redirect` (including the
+   path-scoped `https://www.google.com/sorry/` CAPTCHA exception),
+   `ses.webRequest.onBeforeRequest`, `will-download`, `setWindowOpenHandler`,
+   scoped clipboard & opt-in audio-only microphone permissions, localized
+   right-click context menus, dynamic WebRTC IP handling, a per-domain
+   User-Agent strategy, transactional proxy & spellchecker preferences, System
+   Tray support, single-instance locking, crash-loop protection, and
+   Store-aware updates.
+2. **`src/renderer.js` & `src/renderer/*`** render the `#menuBar` (`File`,
+   `Edit`, `View`, `Help` and `Home | Refresh | Delete | Settings | Hide this
+   bar` with persistent visibility + `Alt` toggle), the Home page with
+   quick-launch agent buttons and inline User Guide, the Find bar (`Ctrl/Cmd+F`),
+   the Settings modal (`Ctrl/Cmd+,` with focus trap and `inert` background), and
+   the panel layout — one `<webview>` per panel with mute and zoom controls —
+   isolated by per-provider `persist:<provider>` partitions (with
    `persist:google` shared between Gemini and Google AI Studio).
 3. **`src/preload.js`** runs inside every webview and intercepts trusted clicks
-   on `https://` `<a target="_blank">` and middle-clicked links (excluding
-   left-click OAuth links handled by `setWindowOpenHandler`), forwarding them to
-   `ipcRenderer.send('open-external-link', href)`. Plain `http://` links are
+   on `https://` `<a target="_blank">`, `Ctrl/Cmd+click`, and middle-clicked
+   links (excluding left-click OAuth links handled by `setWindowOpenHandler` and
+   scoping `chatgpt.com` passthrough to ChatGPT/OpenAI openers), forwarding them
+   to `ipcRenderer.send('open-external-link', href)`. Plain `http://` links are
    blocked and trigger an in-app security notification. It also reports trusted
    user gestures and focus changes so the host can enforce popup checks and
    track the active panel.
 4. **`src/preload-app.js`** runs in the renderer and exposes `platform`,
-   `isDevToolsAllowed()`, `isStoreBuild()`, `onShortcut()`, `onSecurityNotice()`,
-   `onToggleMenuBar()`, `menuCommand()`, `editAction()`, and `closeWindow()` via
-   `contextBridge`.
-5. **`src/main.js`** validates `open-external-link` against the sender frame's
-   origin, strict `https:` scheme, and absence of userinfo (with burst
-   throttling) before calling `shell.openExternal()`, and validates all host
-   menu/edit IPCs against `mainWindow.webContents` and allowlisted commands.
+   `isDevToolsAllowed()`, `isStoreBuild()`, `getI18nBundle()`, `getAppPrefs()`,
+   `updateAppPrefs()`, `getMicPermissions()`, `resetMicPermissions()`,
+   `clearSessionData()`, `onShortcut()`, `onSecurityNotice()`,
+   `onToggleMenuBar()`, `onPrefsUpdated()`, `menuCommand()`, `editAction()`, and
+   `closeWindow()` via `contextBridge`.
+5. **`src/main/ipc.js`** validates `open-external-link` against the sender
+   frame's origin, strict `https:` scheme, and absence of userinfo (with burst
+   throttling) before calling `openExternalSafe()` in `src/main.js`, and
+   validates all host UI/prefs/session/mic IPCs against `mainWindow.webContents`
+   and allowlisted commands.
 
 ---
 
 ## Roadmap
 
-- [ ] Code-signed Windows build (via SignPath Foundation or Microsoft Store)
+- [x] [Microsoft Store](https://apps.microsoft.com/detail/9ns023qs6p36) distribution (AppX/MSIX, signed by Microsoft)
+- [ ] Code-signed direct Windows NSIS installer
 - [ ] Code-signed + notarized macOS build
-- [ ] Microsoft Store (MSIX) submission
 - [x] Auto-update via `electron-updater` (Linux AppImage & Windows NSIS)
 - [x] Full renderer hardening (`nodeIntegration: false`, `contextIsolation: true`, `sandbox: true`, CSP)
-- [x] Keyboard shortcuts for panel switching, adding/closing and zoom
+- [x] Keyboard shortcuts for panel switching, adding/closing, search, and zoom
 - [x] Dark mode
+- [x] Per-panel zoom controls (clickable zoom badge) and per-panel audio Mute/Unmute
+- [x] Clear sessions button (**Delete** for active agent or all agents)
+- [x] Opt-in per-provider microphone access for voice input & Settings reset
+- [x] Minimize to system tray, proxy support (HTTP/SOCKS5), and spellchecker toggle
+- [x] Internationalization (English, Greek, French, German, Spanish)
 - [ ] Configurable provider list (user-editable JSON)
-- [ ] Per-panel zoom controls (toolbar buttons in addition to shortcuts)
-- [ ] "Clear all sessions" button in a settings menu
-- [ ] Proxy support (HTTP/SOCKS5) for providers
-- [ ] Internationalization (Greek / English)
 
 ---
 

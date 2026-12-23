@@ -18,6 +18,7 @@ module.exports = {
     publisherDisplayName: 'XSApps',
     applicationId: 'AIHubByXS',
     displayName: 'AI Hub by XS',
-    languages: ['en-US']
+    languages: ['en-US', 'el-GR', 'fr-FR', 'de-DE', 'es-ES'],
+    capabilities: ['internetClient', 'microphone']
   }
 };

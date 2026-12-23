@@ -12,34 +12,157 @@
 
 <body>
 
-<div id="menuBar" class="menu-bar hidden" role="menubar" aria-label="Application menu"></div>
+<div id="menuBar" class="menu-bar hidden" role="menubar" data-i18n-aria="aria.menuBar" aria-label="Application menu"></div>
 
-<div id="topBar"></div>
+<main id="homePage" class="home-page hidden" aria-labelledby="homeTitle">
+  <div class="home-shell">
+    <div class="home-agents-section">
+      <div class="home-header">
+        <img src="../assets/icon.svg" alt="" class="home-logo" width="46" height="46">
+        <div class="home-header-text">
+          <h1 id="homeTitle" class="home-title">AI Hub by XS</h1>
+          <p class="home-subtitle" data-i18n="home.subtitle">Choose an AI agent to start</p>
+        </div>
+        <div id="homeLangSwitch" class="home-lang-switch" role="group" data-i18n-aria="aria.lang" aria-label="Language"></div>
+      </div>
+      <div id="homeAgents" class="home-agents" role="group" data-i18n-aria="aria.agents" aria-label="AI Agents"></div>
+    </div>
 
-<div id="container"></div>
+    <section class="home-card" data-i18n-aria="aria.overview" aria-label="Privacy and Overview">
+      <p class="home-lead" data-i18n="home.lead">
+        Independent desktop workspace for running up to 4 official AI web clients side by side in a single window.
+      </p>
 
-<div id="welcomeModal" class="welcome-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
-  <div class="welcome-card">
-    <h2 id="welcomeTitle" class="welcome-title">Welcome to AI Hub by XS</h2>
-    <p class="welcome-lead">
-      AI Hub by XS is an independent desktop workspace that opens the official web clients of third-party AI services side by side (up to 4 panels).
-    </p>
-    <ul class="welcome-list">
-      <li><strong>No telemetry or proxy:</strong> Your prompts and logins go directly between your computer and the selected AI provider.</li>
-      <li><strong>Isolated sessions:</strong> Each provider uses its own local storage partition (Gemini &amp; Google AI Studio share Google sign-in).</li>
-      <li><strong>Privacy defaults:</strong> Camera, microphone (voice input), geolocation, notifications, clipboard reads, and insecure HTTP/WS requests are blocked.</li>
-      <li><strong>Shortcuts:</strong> <code>Ctrl/Cmd+T</code> add panel, <code>Ctrl/Cmd+W</code> close, <code>Ctrl/Cmd+1..4</code> switch, <code>F1</code> Help, <code>Alt</code> toggle menu bar.</li>
-    </ul>
-    <div class="welcome-actions">
-      <button type="button" id="welcomePrivacyBtn" class="welcome-btn-secondary">Privacy Policy</button>
-      <button type="button" id="welcomeReportBtn" class="welcome-btn-secondary">Report AI Content</button>
-      <button type="button" id="welcomeAcceptBtn" class="welcome-btn-primary">Get Started</button>
+      <ul class="home-list">
+        <li><strong data-i18n="home.bullet1Title">No telemetry or middleman servers:</strong> <span data-i18n="home.bullet1Body">AI Hub never collects analytics or routes prompts through a developer server — traffic goes directly from your device (or your own configured proxy) to each provider.</span></li>
+        <li><strong data-i18n="home.bullet2Title">Isolated sessions:</strong> <span data-i18n="home.bullet2Body">Each provider uses its own local partition with OS-encrypted cookies (Gemini &amp; Google AI Studio share Google sign-in).</span></li>
+        <li><strong data-i18n="home.bullet3Title">Privacy defaults:</strong> <span data-i18n="home.bullet3Body">Camera, microphone (opt-in), geolocation, notifications, clipboard reads, and insecure HTTP/WS requests are blocked.</span></li>
+        <li><strong data-i18n="home.bullet4Title">Quick shortcuts:</strong> <code>Ctrl/Cmd+T</code> <span data-i18n="home.scAdd">add panel</span>, <code>Ctrl/Cmd+W</code> <span data-i18n="home.scClose">close</span>, <code>Ctrl/Cmd+1..4</code> <span data-i18n="home.scSwitch">switch</span>, <code>F1</code> <span data-i18n="home.scHelp">Help</span>, <code>Alt</code> <span data-i18n="home.scAlt">toggle menu bar</span>.</li>
+      </ul>
+
+      <div class="home-actions">
+        <button type="button" id="homeGuideBtn" class="home-btn-secondary" aria-expanded="false" aria-controls="homeGuideSection" data-i18n="home.btnGuide">User Guide</button>
+        <button type="button" id="homeSettingsBtn" class="home-btn-secondary" data-i18n="home.btnSettings">Settings</button>
+        <button type="button" id="homePrivacyBtn" class="home-btn-secondary" data-i18n="home.btnPrivacy">Privacy Policy</button>
+        <button type="button" id="homeReportBtn" class="home-btn-secondary" data-i18n="home.btnReport">Report AI Content</button>
+        <button type="button" id="homeBackBtn" class="home-btn-primary hidden" data-i18n="home.btnBack">Return to Panels</button>
+      </div>
+
+      <div id="homeGuideSection" class="home-guide hidden" data-i18n-aria="aria.guide" aria-label="Application User Guide">
+        <h2 class="home-guide-title" data-i18n="guide.title">How to Use AI Hub by XS</h2>
+        <div class="home-guide-grid">
+          <div class="home-guide-item">
+            <h3 data-i18n="guide.card1Title">Multi-Panel Workspace</h3>
+            <p data-i18n="guide.card1Body">Use the + and − buttons on the panel header (or Ctrl/Cmd+T and Ctrl/Cmd+W) to open up to 4 AI providers side by side. Click any panel title (▾) to switch provider or use − / % / + to adjust zoom.</p>
+          </div>
+          <div class="home-guide-item">
+            <h3 data-i18n="guide.card2Title">Top Bar Actions</h3>
+            <p data-i18n="guide.card2Body">Home returns here without closing your open sessions. Refresh reloads the active panel. Delete clears local cookies and site data for the active agent or all agents (your cloud chat history is never deleted).</p>
+          </div>
+          <div class="home-guide-item">
+            <h3 data-i18n="guide.card3Title">Keyboard Shortcuts</h3>
+            <p data-i18n="guide.card3Body">Ctrl/Cmd+1..4 focuses panels 1–4. Ctrl/Cmd+F searches the active panel. Ctrl/Cmd+=, −, and 0 control zoom. Ctrl/Cmd+, opens Settings. Ctrl/Cmd+Q quits. Esc closes menus/search or returns from Home. F1 opens Help.</p>
+          </div>
+          <div class="home-guide-item">
+            <h3 data-i18n="guide.card4Title">Menu Bar, Privacy &amp; Links</h3>
+            <p data-i18n="guide.card4Body">Click Hide this bar to hide the menu bar permanently on Linux/Windows (press Alt anytime to reveal it). Microphone access is opt-in per provider. External https:// links open in your system browser.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="topBar" class="hidden"></div>
+
+<div id="findBar" class="find-bar hidden" role="search" data-i18n-aria="aria.findBar" aria-label="Find in panel">
+  <input type="text" id="findInput" class="find-input" data-i18n-placeholder="find.placeholder" data-i18n-aria="aria.findInput" placeholder="Find in active panel..." aria-label="Search text" autocomplete="off" spellcheck="false">
+  <span id="findCount" class="find-count">0 / 0</span>
+  <button type="button" id="findPrevBtn" class="find-btn" data-i18n-title="find.prev" data-i18n-aria="find.prev" title="Previous match (Shift+Enter)" aria-label="Previous match">▲</button>
+  <button type="button" id="findNextBtn" class="find-btn" data-i18n-title="find.next" data-i18n-aria="find.next" title="Next match (Enter)" aria-label="Next match">▼</button>
+  <button type="button" id="findCloseBtn" class="find-btn" data-i18n-title="find.close" data-i18n-aria="find.close" title="Close search (Esc)" aria-label="Close">×</button>
+</div>
+
+<div id="container" class="hidden"></div>
+
+<div id="settingsModal" class="settings-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="settings-card">
+    <div class="settings-header">
+      <h2 id="settingsTitle" class="settings-title" data-i18n="settings.title">Settings</h2>
+      <button type="button" id="settingsCloseX" class="settings-close-x" data-i18n-aria="aria.close" aria-label="Close">×</button>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label" data-i18n="settings.langLabel">Language</div>
+      <div id="settingsLangRow" class="settings-lang-row" role="group" data-i18n-aria="aria.langSelect" aria-label="Language selection"></div>
+      <div class="settings-hint" data-i18n="settings.langHint">Applies immediately to menus, Home page, User Guide, and dialogs.</div>
+    </div>
+
+    <div class="settings-group">
+      <label class="settings-checkbox-row" for="settingTray">
+        <input type="checkbox" id="settingTray">
+        <span data-i18n="settings.trayLabel">Minimize to System Tray on close</span>
+      </label>
+      <div class="settings-hint" data-i18n="settings.trayHint">Closing the window keeps AI Hub running in the tray. Use Ctrl+Q or Tray → Quit to exit completely.</div>
+    </div>
+
+    <div class="settings-group">
+      <label class="settings-checkbox-row" for="settingSpellcheck">
+        <input type="checkbox" id="settingSpellcheck">
+        <span data-i18n="settings.spellLabel">Enable Chromium Spellchecker (.bdic CDN)</span>
+      </label>
+      <div class="settings-hint" data-i18n="settings.spellHint">When enabled on Linux/Windows, Chromium downloads Hunspell dictionaries from Google CDN (redirector.gvt1.com). Disable for strict zero-CDN traffic.</div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label" data-i18n="settings.proxySection">Network Proxy</div>
+      <div class="settings-proxy-grid">
+        <label class="settings-field">
+          <span data-i18n="settings.proxyMode">Mode</span>
+          <select id="settingProxyMode">
+            <option value="system" data-i18n="settings.proxySystem">System default</option>
+            <option value="direct" data-i18n="settings.proxyDirect">Direct (No proxy)</option>
+            <option value="http" data-i18n="settings.proxyHttp">HTTP proxy</option>
+            <option value="socks5" data-i18n="settings.proxySocks5">SOCKS5 proxy</option>
+          </select>
+        </label>
+        <label class="settings-field">
+          <span data-i18n="settings.proxyHost">Host</span>
+          <input type="text" id="settingProxyHost" placeholder="127.0.0.1" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="settings-field settings-field-port">
+          <span data-i18n="settings.proxyPort">Port</span>
+          <input type="number" id="settingProxyPort" min="1" max="65535" placeholder="8080">
+        </label>
+      </div>
+      <div class="settings-hint" data-i18n="settings.proxyHint">Applies to all AI panels and internal app connections immediately.</div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-label-row">
+        <div class="settings-label" data-i18n="settings.micSection">Microphone Permissions</div>
+        <button type="button" id="settingsMicResetAllBtn" class="settings-mini-btn hidden" data-i18n="settings.micResetAll">Reset All</button>
+      </div>
+      <div id="settingsMicList" class="settings-mic-list"></div>
+    </div>
+
+    <div id="settingsError" class="settings-error hidden" role="alert"></div>
+
+    <div class="settings-actions">
+      <button type="button" id="settingsCancelBtn" class="home-btn-secondary" data-i18n="settings.cancel">Cancel</button>
+      <button type="button" id="settingsSaveBtn" class="home-btn-primary" data-i18n="settings.save">Save</button>
     </div>
   </div>
 </div>
 
 <div id="securityToast" class="security-toast hidden" role="status" aria-live="polite"></div>
 
+<script src="renderer/state.js"></script>
+<script src="renderer/menubar.js"></script>
+<script src="renderer/home.js"></script>
+<script src="renderer/settings.js"></script>
+<script src="renderer/find.js"></script>
+<script src="renderer/panels.js"></script>
 <script src="renderer.js"></script>
 </body>
 </html>

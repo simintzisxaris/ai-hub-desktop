@@ -4,6 +4,17 @@ contextBridge.exposeInMainWorld('aiHub', {
   platform: process.platform,
   isDevToolsAllowed: () => ipcRenderer.invoke('is-devtools-allowed'),
   isStoreBuild: () => ipcRenderer.invoke('is-store-build'),
+  getI18nBundle: () => ipcRenderer.invoke('get-i18n-bundle'),
+  getAppPrefs: () => ipcRenderer.invoke('get-app-prefs'),
+  updateAppPrefs: (prefs) => ipcRenderer.invoke('update-app-prefs', prefs),
+  getMicPermissions: () => ipcRenderer.invoke('get-mic-permissions'),
+  resetMicPermissions: (origin) => ipcRenderer.invoke('reset-mic-permissions', origin),
+  clearSessionData: (modelKey) => ipcRenderer.invoke('clear-session-data', modelKey),
+  onPrefsUpdated: (callback) => {
+    const listener = (_event, prefs) => callback(prefs);
+    ipcRenderer.on('prefs-updated', listener);
+    return () => ipcRenderer.removeListener('prefs-updated', listener);
+  },
   onShortcut: (callback) => {
     const listener = (_event, data) => callback(data);
     ipcRenderer.on('shortcut', listener);

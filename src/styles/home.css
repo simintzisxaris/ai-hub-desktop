@@ -1,0 +1,266 @@
+.home-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px;
+  background: var(--bg-body);
+}
+
+.home-shell {
+  width: min(860px, 100%);
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-agents-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-logo {
+  flex-shrink: 0;
+  display: block;
+}
+
+.home-title {
+  margin: 0 0 4px 0;
+  font-size: 24px;
+}
+
+.home-subtitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-ui);
+}
+
+.home-lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+
+.home-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-ui);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.home-lang-btn:hover {
+  background: var(--surface-hover);
+}
+
+.home-lang-btn.active {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.home-agents {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 680px) {
+  .home-agents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-agent-btn {
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 12px;
+  font-family: inherit;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--surface);
+  color: var(--text-main);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+
+.home-agent-btn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--accent-text);
+  transform: translateY(-1px);
+}
+
+.home-agent-btn.is-open {
+  border-width: 2px;
+  border-color: var(--accent-bg);
+}
+
+.home-agent-badge {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.home-agent-btn.is-open .home-agent-badge {
+  display: inline-block;
+}
+
+.home-agent-btn:hover .home-agent-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--accent-text);
+}
+
+.home-card {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.14);
+  padding: 24px 26px;
+}
+
+.home-lead {
+  margin: 0 0 14px 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.home-list {
+  margin: 0 0 20px 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-ui);
+}
+
+.home-list li + li {
+  margin-top: 8px;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.home-btn-secondary,
+.home-btn-primary {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.home-btn-secondary {
+  border: 1px solid var(--border-color);
+  background: var(--btn-bg);
+  color: var(--text-ui);
+}
+
+.home-btn-secondary:hover {
+  background: var(--btn-hover);
+  color: var(--text-main);
+}
+
+.home-btn-secondary.active {
+  background: var(--surface-selected);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.home-btn-primary {
+  border: 1px solid transparent;
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.home-btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.home-guide {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--menubar-border);
+}
+
+.home-guide-title {
+  margin: 0 0 14px 0;
+  font-size: 17px;
+  color: var(--text-main);
+}
+
+.home-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 680px) {
+  .home-guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-guide-item {
+  padding: 12px 14px;
+  border: 1px solid var(--menubar-border);
+  border-radius: 6px;
+  background: var(--menubar-bg);
+}
+
+.home-guide-item h3 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+.home-guide-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-ui);
+}
